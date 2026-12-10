@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Jeric Ryan S. Gamal.">
+  <title>Contact | Jeric Ryan S. Gamal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION BAR (Flexbox: brand on the left, links on the right) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-star" aria-hidden="true">&#10022;</span> Jeric Gamal</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+      <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Me</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html" class="active" aria-current="page">Contact</a></li></ul>
+    </nav>
+  </header>
+
+  <!-- ===== PAGE BANNER ===== -->
+  <section class="page-banner">
+    <img class="banner-swirl banner-swirl-left" src="images/swirl-left.png" alt="">
+    <div class="container banner-text">
+      <h1>Contact</h1>
+      <p>Send a message to the castle</p>
+    </div>
+    <img class="banner-swirl banner-swirl-right" src="images/swirl.png" alt="">
+  </section>
+
+  <main class="container section">
+    <div class="grid contact-grid">
+
+      <aside class="card ornate contact-info">
+        <h2>Get in Touch</h2>
+        <p>Have a question, an idea, or just want to say hello? Send me a message and I will reply as soon as I can.</p>
+        <ul class="contact-list">
+          <li><span class="label">Email</span><a href="mailto:jericryangamal@gmail.com">jericryangamal@gmail.com</a></li>
+          <li><span class="label">Location</span>Mahayag, Zamboanga del Sur, Philippines</li>
+          <li><span class="label">School</span>University of Northwestern Mindanao, Tangub City</li>
+        </ul>
+      </aside>
+
+      <!-- ===== CONTACT FORM ===== -->
+      <section class="card ornate">
+        <h2>Send a Message</h2>
+        <form id="contact-form" class="form" action="mailto:jericryangamal@gmail.com" method="post" enctype="text/plain" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required>
+              <small class="error" id="name-error"></small>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              <small class="error" id="email-error"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+            <small class="error" id="subject-error"></small>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+            <small class="error" id="message-error"></small>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-gold">Send Message</button>
+            <button type="reset" class="btn btn-outline-dark">Clear</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Jeric Ryan S. Gamal &middot; BSIT, University of Northwestern Mindanao</p>
+      <p class="footer-note">Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

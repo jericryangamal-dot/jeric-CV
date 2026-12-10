@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rock Paper Scissors game built with HTML, CSS and JavaScript by Jeric Ryan S. Gamal.">
+  <title>Projects | Jeric Ryan S. Gamal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION BAR (Flexbox: brand on the left, links on the right) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-star" aria-hidden="true">&#10022;</span> Jeric Gamal</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+      <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Me</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html" class="active" aria-current="page">Projects</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </nav>
+  </header>
+
+  <!-- ===== PAGE BANNER ===== -->
+  <section class="page-banner">
+    <img class="banner-swirl banner-swirl-left" src="images/swirl-left.png" alt="">
+    <div class="container banner-text">
+      <h1>Projects</h1>
+      <p>Something I built, and you can play it</p>
+    </div>
+    <img class="banner-swirl banner-swirl-right" src="images/swirl.png" alt="">
+  </section>
+
+  <main class="container section">
+    <!-- CSS Grid: description on the left, live game on the right -->
+    <article class="card ornate project">
+      <div class="project-info">
+        <span class="date">Featured Project</span>
+        <h2>Rock Paper Scissors</h2>
+        <p>A classic game against the computer. Pick rock, paper or scissors, and the computer chooses at random. The page shows the result, both moves, and a running score that is remembered even after you close the tab.</p>
+        <h3>Features</h3>
+        <ul class="check-list">
+          <li>Click a move, or press <kbd>R</kbd>, <kbd>P</kbd> or <kbd>S</kbd> on the keyboard</li>
+          <li>Win, lose and tie counter saved with <code>localStorage</code></li>
+          <li><strong>Auto Play</strong> mode that plays a round every second</li>
+          <li><strong>Reset Score</strong> button</li>
+        </ul>
+        <ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="rockpaperscissors/rockpaperscissors.html" target="_blank" rel="noopener">Play Full Page</a>
+        </div>
+        <p class="note">Source code: <code>rockpaperscissors/rockpaperscissors.html</code>, <code>.css</code> and <code>.js</code> (three separate files).</p>
+      </div>
+
+      <div class="project-demo">
+        <iframe src="rockpaperscissors/rockpaperscissors.html" title="Rock Paper Scissors game" loading="lazy"></iframe>
+      </div>
+    </article>
+
+    <p class="center note">More projects will be added here as I keep learning.</p>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Jeric Ryan S. Gamal &middot; BSIT, University of Northwestern Mindanao</p>
+      <p class="footer-note">Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

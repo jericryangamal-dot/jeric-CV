@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Technical skills and competencies of Jeric Ryan S. Gamal.">
+  <title>Skills | Jeric Ryan S. Gamal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION BAR (Flexbox: brand on the left, links on the right) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-star" aria-hidden="true">&#10022;</span> Jeric Gamal</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+      <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Me</a></li><li><a href="skills.html" class="active" aria-current="page">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </nav>
+  </header>
+
+  <!-- ===== PAGE BANNER ===== -->
+  <section class="page-banner">
+    <img class="banner-swirl banner-swirl-left" src="images/swirl-left.png" alt="">
+    <div class="container banner-text">
+      <h1>Skills</h1>
+      <p>The tools in my satchel</p>
+    </div>
+    <img class="banner-swirl banner-swirl-right" src="images/swirl.png" alt="">
+  </section>
+
+  <main class="container section">
+    <h2 class="section-title">Technical Skills</h2>
+    <!-- CSS Grid: cards flow into as many columns as fit -->
+    <div class="grid grid-2">
+      <article class="card ornate skill"><h3>Programming</h3><p>Python basics: variables, loops, conditionals and functions. JavaScript for game logic and page interaction.</p></article>
+      <article class="card ornate skill"><h3>Web Development</h3><p>Semantic HTML, CSS styling, the box model, Flexbox, Grid and responsive layouts.</p></article>
+      <article class="card ornate skill"><h3>Technical Support</h3><p>Basic troubleshooting of computers and common internet connection problems.</p></article>
+      <article class="card ornate skill"><h3>Computer Hardware</h3><p>Identifying components, assembling and disassembling a computer, basic maintenance.</p></article>
+    </div>
+
+    <div class="grid grid-2 spaced">
+      <article class="card">
+        <h2>Competencies</h2>
+        <ul class="check-list">
+          <li><strong>Communication skills:</strong> explaining ideas clearly and listening well.</li>
+          <li><strong>Problem solving:</strong> breaking a problem into steps and testing each one.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Tools &amp; Languages</h2>
+        <ul class="tag-list">
+          <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Python</li><li>Git &amp; VS Code</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Jeric Ryan S. Gamal &middot; BSIT, University of Northwestern Mindanao</p>
+      <p class="footer-note">Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* Rock Paper Scissors - styled to match the golden portfolio theme */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #24377a 0%, #0e1a3d 70%);
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.game {
+  width: 100%;
+  max-width: 460px;
+  padding: 24px 16px 28px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: bold;
+  color: #f7d774;
+  margin: 0 0 18px;
+}
+
+.moves-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.move-icon {
+  height: 50px;
+}
+
+.move-button {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 3px solid #d9a521;
+  width: 110px;
+  height: 110px;
+  border-radius: 55px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.move-button:hover {
+  background-color: rgba(247, 215, 116, 0.25);
+  transform: scale(1.08);
+}
+
+.hint {
+  font-size: 13px;
+  opacity: 0.75;
+  margin: 14px 0 0;
+}
+
+.result {
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 30px;
+  min-height: 30px;
+}
+
+.moves {
+  min-height: 56px;
+}
+
+.score {
+  margin-top: 24px;
+  color: #f7d774;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.reset-score-button,
+.auto-play-button {
+  background-color: #f7d774;
+  color: #0e1a3d;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.reset-score-button:hover,
+.auto-play-button:hover {
+  background-color: #fff;
+}

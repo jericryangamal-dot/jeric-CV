@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Background, education, training programs and interests of Jeric Ryan S. Gamal.">
+  <title>About Me | Jeric Ryan S. Gamal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION BAR (Flexbox: brand on the left, links on the right) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-star" aria-hidden="true">&#10022;</span> Jeric Gamal</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+      <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html" class="active" aria-current="page">About Me</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </nav>
+  </header>
+
+  <!-- ===== PAGE BANNER ===== -->
+  <section class="page-banner">
+    <img class="banner-swirl banner-swirl-left" src="images/swirl-left.png" alt="">
+    <div class="container banner-text">
+      <h1>About Me</h1>
+      <p>The story behind the code</p>
+    </div>
+    <img class="banner-swirl banner-swirl-right" src="images/swirl.png" alt="">
+  </section>
+
+  <main class="container section">
+
+    <!-- Personal background + interests: CSS Grid, two columns -->
+    <div class="grid grid-2">
+      <article class="card ornate">
+        <h2>Personal Background</h2>
+        <p>Hello! I am <strong>Jeric Ryan S. Gamal</strong>, a Filipino student from <strong>Mahayag, Zamboanga del Sur</strong>. I am currently in my <strong>second year</strong> of the Bachelor of Science in Information Technology program at the University of Northwestern Mindanao in Tangub City.</p>
+        <p>I enjoy learning how computers, websites and networks work, and I like building small things that I can see and test. This portfolio is my final project for web development, written by hand in HTML, CSS and JavaScript.</p>
+      </article>
+
+      <article class="card ornate">
+        <h2>Interests</h2>
+        <ul class="tag-list">
+          <li>Web Development</li>
+          <li>Python Programming</li>
+          <li>Computer Hardware</li>
+          <li>Making Small Games</li>
+        </ul>
+        <p class="note">These are the things I enjoy learning about and building.</p>
+      </article>
+    </div>
+
+    <!-- Education timeline: Flexbox column -->
+    <h2 class="section-title">Education</h2>
+    <ol class="timeline">
+      <li class="timeline-item current">
+        <span class="years">2025 &ndash; 2029</span>
+        <div class="card"><h3>Bachelor of Science in Information Technology</h3><p>University of Northwestern Mindanao, Labuyo, Tangub City &middot; <em>Currently 2nd year</em></p></div>
+      </li>
+      <li class="timeline-item">
+        <span class="years">2021 &ndash; 2023</span>
+        <div class="card"><h3>Senior High School</h3><p>Mahayag School of Arts and Trade (MSAT), Mahayag, Zamboanga del Sur</p></div>
+      </li>
+      <li class="timeline-item">
+        <span class="years">2017 &ndash; 2021</span>
+        <div class="card"><h3>Junior High School</h3><p>Panagaan National High School (PNHS), Brgy. Panagaan, Mahayag, Zamboanga del Sur</p></div>
+      </li>
+      <li class="timeline-item">
+        <span class="years">2011 &ndash; 2017</span>
+        <div class="card"><h3>Elementary</h3><p>Delusom Elementary School, Brgy. Delusom, Mahayag, Zamboanga del Sur</p></div>
+      </li>
+    </ol>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Jeric Ryan S. Gamal &middot; BSIT, University of Northwestern Mindanao</p>
+      <p class="footer-note">Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

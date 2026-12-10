@@ -1,0 +1,359 @@
+/* ---------- 1. DESIGN TOKENS (colors, fonts) ---------- */
+:root {
+  --navy:        #0e1a3d;   /* midnight blue: nav, footer, hero overlay */
+  --navy-soft:   #1c2c5e;
+  --gold:        #d9a521;   /* main accent */
+  --gold-light:  #f7d774;
+  --gold-deep:   #a8760c;
+  --cream:       #fff8e3;   /* card background */
+  --ink:         #1b2447;   /* body text on cream */
+  --radius:      14px;
+  --font-head:   "Cinzel", Georgia, "Times New Roman", serif;
+  --font-body:   "Lora", Georgia, "Times New Roman", serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink);
+  /* golden cloud sky as the page background */
+  background: var(--gold-light) url("../images/bg-sky.jpg") center / cover fixed no-repeat;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--gold-deep); }
+ul, ol { list-style: none; }
+
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.25; letter-spacing: .02em; }
+h2 { font-size: 1.6rem; margin-bottom: .75rem; }
+h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+p + p { margin-top: .9rem; }
+
+/* reusable centered wrapper: content width + side padding */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;              /* margin auto centers the box */
+  padding: 0 1.25rem;          /* padding keeps text off the screen edge */
+}
+.section { padding-top: 3rem; padding-bottom: 3.5rem; }
+.center { text-align: center; }
+.note { font-size: .92rem; font-style: italic; opacity: .85; margin-top: 1rem; }
+
+.section-title {
+  text-align: center;
+  font-size: 1.9rem;
+  color: var(--navy);
+  margin: 2.5rem 0 1.5rem;
+}
+.section-title::after {            /* little gold divider under titles */
+  content: "\2726";
+  display: block;
+  color: var(--gold-deep);
+  font-size: 1rem;
+  margin-top: .3rem;
+}
+.container > .section-title:first-child { margin-top: 0; }
+
+/* ---------- 3. NAVIGATION BAR (FLEXBOX) ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--navy);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+}
+.nav {
+  display: flex;                    /* FLEXBOX: brand left, links right */
+  align-items: center;
+  justify-content: space-between;
+  min-height: 66px;
+}
+.brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--gold-light);
+  text-decoration: none;
+}
+.brand-star { color: var(--gold); }
+.nav-links { display: flex; gap: .4rem; }   /* FLEXBOX row of links */
+.nav-links a {
+  display: block;
+  padding: .5rem .95rem;                    /* padding = clickable area */
+  border: 2px solid transparent;            /* border reserved so hover doesn't shift layout */
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-size: .9rem;
+  color: #fff;
+  text-decoration: none;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.nav-links a:hover { border-color: var(--gold); color: var(--gold-light); }
+.nav-links a.active { background: var(--gold); color: var(--navy); }
+.nav-toggle {                               /* hamburger, hidden on desktop */
+  display: none;
+  background: none; border: 2px solid var(--gold); border-radius: 8px;
+  color: var(--gold-light); font-size: 1.4rem; line-height: 1;
+  padding: .3rem .6rem; cursor: pointer;
+}
+
+/* ---------- 4. BUTTONS ---------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
+.btn {
+  display: inline-block;
+  padding: .75rem 1.6rem;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-size: .95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s, background .2s, color .2s, box-shadow .2s;
+}
+.btn-gold { background: linear-gradient(180deg, var(--gold-light), var(--gold)); color: var(--navy); }
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+.btn-outline { background: transparent; color: var(--gold-light); }
+.btn-outline:hover { background: var(--gold); color: var(--navy); transform: translateY(-3px); }
+.btn-outline-dark { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn-outline-dark:hover { background: var(--navy); color: var(--gold-light); }
+
+/* ---------- 5. CARDS (BOX MODEL showcase) ----------
+   content : the text inside
+   padding : 1.5rem of space between content and border
+   border  : 2px solid gold line
+   margin  : space OUTSIDE the card (set by the grid gap / margin-bottom) */
+.card {
+  background: rgba(255, 248, 227, .93);
+  padding: 1.5rem;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(14, 26, 61, .18);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(14, 26, 61, .28); border-color: var(--gold-deep); }
+
+/* "ornate" cards get golden corner flourishes (positioned with pseudo-elements) */
+.ornate { position: relative; }
+.ornate::before, .ornate::after {
+  content: "";
+  position: absolute;
+  width: 78px; height: 78px;
+  background: url("../images/corner-flourish.png") center / contain no-repeat;
+  pointer-events: none;
+  opacity: .95;
+}
+.ornate::before { top: -14px; left: -14px; transform: rotate(180deg); }
+.ornate::after  { bottom: -14px; right: -14px; }
+
+.date {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: .3rem;
+}
+
+/* ---------- 6. CSS GRID LAYOUTS ---------- */
+.grid { display: grid; gap: 1.6rem; }                       /* gap = space between grid items */
+.grid-2    { grid-template-columns: repeat(2, 1fr); }
+.grid-4    { grid-template-columns: repeat(4, 1fr); }
+.grid-auto { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }  /* as many columns as fit */
+.spaced { margin-top: 2.2rem; }
+
+/* ---------- 7. HOME HERO (FLEXBOX + background image) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3.5rem 0 4rem;
+  color: #fff;
+  /* navy gradient on top of the golden sunflower forest keeps the text readable */
+  background:
+    linear-gradient(100deg, rgba(14,26,61,.94) 0%, rgba(14,26,61,.78) 55%, rgba(14,26,61,.35) 100%),
+    url("../images/bg-sunflowers.jpg") center / cover no-repeat;
+  border-bottom: 4px solid var(--gold);
+}
+.hero-sun { position: absolute; top: 14px; left: 12px; width: 110px; opacity: .9; pointer-events: none; }
+.hero-inner {
+  display: flex;                    /* FLEXBOX: text + portrait side by side */
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+.hero-text { flex: 1 1 0; max-width: 560px; }
+.eyebrow { font-family: var(--font-head); color: var(--gold-light); letter-spacing: .15em; font-size: .85rem; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); color: var(--gold-light); margin: .5rem 0 .3rem; text-shadow: 0 3px 12px rgba(0,0,0,.5); }
+.hero-role { font-family: var(--font-head); font-size: 1.15rem; color: #fff; }
+.hero-welcome { margin-top: 1.1rem; color: #f3ecd2; }
+
+/* profile picture holder: golden frame on top, photo clipped to the frame's arched opening */
+.portrait {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(100%, 370px);
+  aspect-ratio: 736 / 935;          /* same ratio as the frame image, so the photo always lines up */
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.5));
+}
+.portrait-window {
+  position: absolute; inset: 0;
+  clip-path: polygon(22.42% 37.75%, 21.06% 38.82%, 20.92% 39.36%, 20.92% 86.31%, 22.15% 87.27%, 76.09% 87.27%, 77.31% 86.31%, 77.17% 38.82%, 75.95% 37.86%, 73.37% 37.86%, 71.60% 36.15%, 68.75% 34.01%, 66.44% 32.62%, 62.77% 31.12%, 62.23% 31.12%, 61.41% 30.70%, 60.87% 30.70%, 58.83% 30.05%, 56.39% 29.63%, 49.59% 29.09%, 46.06% 29.20%, 45.38% 29.41%, 41.85% 29.63%, 38.72% 30.37%, 38.04% 30.37%, 37.50% 30.70%, 35.46% 31.12%, 31.79% 32.62%, 28.94% 34.33%, 26.09% 36.58%, 24.86% 37.86%);   /* trace of the frame's inner opening */
+}
+.portrait-window img {
+  position: absolute;
+  left: 20.5%; top: 28.7%; width: 57.4%; height: 59.2%;   /* slightly larger than the opening, tucked under the frame */
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: translateX(6%) scale(1.3);   /* shift left so the face sits in the middle of the frame */
+  transform-origin: 50% 45%;
+}
+.portrait-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* quick facts strip (FLEXBOX) */
+.facts { background: var(--navy-soft); border-bottom: 3px solid var(--gold); }
+.facts-row { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.fact { flex: 1; text-align: center; color: #fff; display: flex; flex-direction: column; }
+.fact strong { font-family: var(--font-head); color: var(--gold-light); font-size: 1rem; }
+.fact span { font-size: .8rem; opacity: .8; letter-spacing: .08em; text-transform: uppercase; }
+
+.link-card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }  /* FLEXBOX column inside card */
+.link-card p { flex: 1; }
+.more { margin-top: 1rem; font-family: var(--font-head); font-weight: 700; color: var(--gold-deep); }
+
+/* ---------- 8. INNER PAGE BANNER ---------- */
+.page-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  overflow: hidden;
+  min-height: 190px;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-soft) 100%);
+  border-bottom: 4px solid var(--gold);
+  text-align: center;
+}
+.banner-text { flex: 1; }
+.page-banner h1 { color: var(--gold-light); font-size: clamp(1.9rem, 5vw, 2.8rem); }
+.page-banner p { color: #fff; font-style: italic; opacity: .9; }
+.banner-swirl { height: 190px; width: auto; flex: 0 0 auto; object-fit: contain; opacity: .95; }
+.banner-swirl-left { margin-left: 1rem; }
+.banner-swirl-right { margin-right: 1rem; transform: scaleX(-1); }
+
+/* ---------- 9. ABOUT PAGE ---------- */
+.tag-list { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .6rem; }   /* FLEXBOX wrap */
+.tag-list li {
+  padding: .3rem .9rem;
+  background: var(--navy); color: var(--gold-light);
+  border: 2px solid var(--gold); border-radius: 999px;
+  font-size: .9rem;
+  transition: background .2s, color .2s;
+}
+.tag-list li:hover { background: var(--gold); color: var(--navy); }
+
+.timeline { display: flex; flex-direction: column; gap: 1.4rem; position: relative; padding-left: 2.2rem; }
+.timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 4px; background: linear-gradient(var(--gold), var(--gold-deep)); border-radius: 4px; }
+.timeline-item { position: relative; }
+.timeline-item::before { content: ""; position: absolute; left: -2.2rem; top: .4rem; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); border: 4px solid var(--gold); }
+.timeline-item.current::before { background: var(--gold); box-shadow: 0 0 0 5px rgba(217,165,33,.35); }
+.years { display: inline-block; font-family: var(--font-head); font-weight: 700; color: var(--navy); background: var(--gold-light); padding: .1rem .8rem; border-radius: 999px; margin-bottom: .4rem; }
+
+/* ---------- 10. SKILLS PAGE ---------- */
+.skill h3 { color: var(--navy); }
+.check-list li { position: relative; padding-left: 1.5rem; margin-top: .55rem; }
+.check-list li::before { content: "\2726"; position: absolute; left: 0; color: var(--gold-deep); }
+
+/* ---------- 11. PROJECTS PAGE ---------- */
+.project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: start; padding: 2rem; }
+.project:hover { transform: none; }
+.project-info h3 { margin-top: 1.2rem; }
+.project-info .tag-list { margin: 1.1rem 0 0; }
+kbd, code { font-family: Consolas, "Courier New", monospace; font-size: .88em; background: rgba(14,26,61,.1); border-radius: 5px; padding: .05rem .4rem; }
+kbd { border: 1px solid var(--gold-deep); }
+.project-demo { border: 3px solid var(--gold); border-radius: var(--radius); overflow: hidden; background: var(--navy); box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.project-demo iframe { display: block; width: 100%; height: 480px; border: 0; }
+
+/* ---------- 12. CONTACT PAGE ---------- */
+.contact-grid { grid-template-columns: 1fr 1.5fr; align-items: start; }
+.contact-list li { padding: .8rem 0; border-bottom: 1px dashed var(--gold); display: flex; flex-direction: column; }
+.contact-list li:last-child { border-bottom: 0; }
+.contact-list .label { font-family: var(--font-head); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gold-deep); }
+.contact-info p { margin-bottom: .8rem; }
+
+.form { display: flex; flex-direction: column; gap: 1.1rem; }   /* FLEXBOX: stack the fields */
+.form-row { display: flex; gap: 1rem; }                          /* FLEXBOX: name + email side by side */
+.form-row .field { flex: 1; }
+.field { display: flex; flex-direction: column; gap: .35rem; }
+.field label { font-family: var(--font-head); font-weight: 700; font-size: .9rem; color: var(--navy); }
+.field input, .field textarea {
+  width: 100%;
+  padding: .75rem .9rem;
+  border: 2px solid #cdb36a;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+  transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { resize: vertical; min-height: 140px; }
+.field input:hover, .field textarea:hover { border-color: var(--gold); }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 4px rgba(217,165,33,.35); }
+.field.invalid input, .field.invalid textarea { border-color: #b3261e; }
+.error { color: #b3261e; font-size: .85rem; min-height: 1.1em; }
+.form-status { font-weight: 600; color: #1d6b3a; }
+.form-status.fail { color: #b3261e; }
+
+/* ---------- 13. FOOTER ---------- */
+.site-footer { background: var(--navy); color: #e9e1c4; border-top: 4px solid var(--gold); padding: 1.4rem 0; font-size: .92rem; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.footer-inner p + p { margin-top: 0; }
+.footer-note { color: var(--gold-light); }
+
+/* =========================================================
+   14. RESPONSIVE DESIGN (media queries)
+   Desktop (default) -> Tablet (<= 900px) -> Mobile (<= 640px)
+   ========================================================= */
+
+/* ---- TABLET ---- */
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .project { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .hero-inner { gap: 1.5rem; }
+  .portrait { width: min(100%, 300px); }
+  .banner-swirl { height: 150px; }
+  .hero-sun { width: 80px; }
+}
+
+/* ---- MOBILE ---- */
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+
+  /* hamburger menu replaces the horizontal links */
+  .nav { flex-wrap: wrap; }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; width: 100%; flex-direction: column; padding: .6rem 0 1rem; }
+  .nav-links.open { display: flex; }
+  .nav-links a { text-align: center; }
+
+  /* hero stacks: portrait first, then the text */
+  .hero { padding: 2.5rem 0 3rem; }
+  .hero-inner { flex-direction: column-reverse; text-align: center; }
+  .hero-text { max-width: 100%; }
+  .btn-row { justify-content: center; }
+  .portrait { width: min(80%, 280px); }
+  .hero-sun { display: none; }
+
+  .facts-row { flex-direction: column; }
+  .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  .form-row { flex-direction: column; }
+
+  .page-banner { min-height: 150px; }
+  .banner-swirl { display: none; }
+  .project { padding: 1.3rem; }
+  .project-demo iframe { height: 440px; }
+  .section { padding-top: 2rem; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .ornate::before, .ornate::after { width: 56px; height: 56px; }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Jeric Ryan S. Gamal, 2nd year BS Information Technology student.">
+  <title>Home | Jeric Ryan S. Gamal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION BAR (Flexbox: brand on the left, links on the right) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-star" aria-hidden="true">&#10022;</span> Jeric Gamal</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+      <ul class="nav-links" id="nav-links"><li><a href="index.html" class="active" aria-current="page">Home</a></li><li><a href="about.html">About Me</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 1. HOME / HERO (Flexbox: text on the left, framed portrait on the right) ===== -->
+    <section class="hero" id="home">
+      <img class="hero-sun" src="images/sun-stars.png" alt="">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">&#10022; Welcome, traveler &#10022;</p>
+          <h1>Jeric Ryan S. Gamal</h1>
+          <p class="hero-role">2nd Year BS Information Technology Student</p>
+          <p class="hero-welcome">Welcome to my enchanted corner of the web. I am learning to turn ideas into working things, from my first lines of code to a game you can actually play. Come in, look around, and make yourself at home.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="projects.html">View My Project</a>
+            <a class="btn btn-outline" href="contact.html">Contact Me</a>
+          </div>
+        </div>
+
+        <!-- Profile picture sits inside the gold frame: the photo is clipped to the frame's opening -->
+        <figure class="portrait">
+          <div class="portrait-window">
+            <img src="images/jeric-hat.jpg" alt="Portrait of Jeric Ryan S. Gamal wearing a straw hat and school uniform">
+          </div>
+          <img class="portrait-frame" src="images/gold-frame.png" alt="" aria-hidden="true">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== QUICK FACTS (Flexbox row) ===== -->
+    <section class="facts">
+      <div class="container facts-row">
+        <div class="fact"><strong>BS Information Technology</strong><span>Course</span></div>
+        <div class="fact"><strong>University of Northwestern Mindanao</strong><span>School</span></div>
+        <div class="fact"><strong>Mahayag, Zamboanga del Sur</strong><span>Hometown</span></div>
+      </div>
+    </section>
+
+    <!-- ===== EXPLORE (CSS Grid: 4 cards) ===== -->
+    <section class="section container">
+      <h2 class="section-title">Explore the Castle</h2>
+      <div class="grid grid-4">
+        <a class="card ornate link-card" href="about.html"><h3>About Me</h3><p>My background, education, training and interests.</p><span class="more">Enter &rarr;</span></a>
+        <a class="card ornate link-card" href="skills.html"><h3>Skills</h3><p>What I have learned in programming, web development, technical support and more.</p><span class="more">Enter &rarr;</span></a>
+        <a class="card ornate link-card" href="projects.html"><h3>Projects</h3><p>Play my Rock Paper Scissors game right on the page.</p><span class="more">Enter &rarr;</span></a>
+        <a class="card ornate link-card" href="contact.html"><h3>Contact</h3><p>Send me a message. I would love to hear from you.</p><span class="more">Enter &rarr;</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Jeric Ryan S. Gamal &middot; BSIT, University of Northwestern Mindanao</p>
+      <p class="footer-note">Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
